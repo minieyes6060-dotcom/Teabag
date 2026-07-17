@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>美味餽雅店 - 嚴選茶包專賣</title>
+
+  <!-- PWA 設定 -->
+  <meta name="description" content="美味餽雅店 - 嚴選高山烏龍、經典紅茶與草本花果茶包專賣，原葉手採、可分解環保茶包，線上訂購快速到府。">
+  <meta name="theme-color" content="#2E4F39">
+  <meta name="background-color" content="#FAF7F2">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- iOS / Safari PWA 支援 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="美味餽雅店">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+    
+    body { 
+      font-family: 'Noto Sans TC', sans-serif; 
+    }
+    
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 頂級茶藝美學配色 */
+    .bg-cream { background-color: #FAF7F2; }
+    .text-brand { color: #2E4F39; }               /* 靜謐深茶綠 */
+    .bg-brand { background-color: #2E4F39; }
+    .hover-bg-brand:hover { background-color: #1F3626; }
+    .border-brand { border-color: #2E4F39; }
+    
+    .text-clay { color: #8C6B53; }                /* 溫潤焙茶褐 */
+    .bg-clay { background-color: #8C6B53; }
+    .hover-bg-clay:hover { background-color: #6E533F; }
+
+    /* 平滑動效 */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .animate-pop-in { animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* 隱藏捲軸但保有功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 客製化滾動條 */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4B9A7;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-800 min-h-screen relative overflow-x-hidden">
+
+  <!-- 導覽列 -->
+  <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md z-40 border-b border-stone-200/60 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <!-- 行動端選單按鈕 -->
+        <button id="mobileMenuBtn" class="sm:hidden text-stone-600 hover:text-brand focus:outline-none p-2 rounded-lg hover:bg-stone-100 transition-colors">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+        <h1 class="text-2xl font-black text-brand tracking-wider cursor-pointer font-serif-tc flex items-center gap-2">
+          <i data-lucide="leaf" class="w-6 h-6 text-emerald-600"></i>
+          美味餽雅店
+        </h1>
+      </div>
+      
+      <!-- 桌面端導覽選單 -->
+      <div class="hidden sm:flex items-center space-x-8 text-sm font-medium tracking-wide">
+        <a href="#latest-news" class="text-stone-600 hover:text-brand transition-colors flex items-center gap-1"><i data-lucide="sparkles" class="w-4 h-4"></i>最新消息</a>
+        <a href="#products-section" class="text-stone-600 hover:text-brand transition-colors flex items-center gap-1"><i data-lucide="cup-tot" class="w-4 h-4"></i>嚴選商品</a>
+        <a href="#about-us" class="text-stone-600 hover:text-brand transition-colors flex items-center gap-1"><i data-lucide="info" class="w-4 h-4"></i>品牌故事</a>
+      </div>
+
+      <!-- 右側功能按鈕 -->
+      <div class="flex items-center space-x-4">
+        <!-- 搜尋列（展開式） -->
+        <div class="relative hidden md:block">
+          <input type="text" id="desktopSearchInput" placeholder="搜尋嚴選茶包..." class="w-48 focus:w-64 bg-stone-50 border border-stone-200 text-xs px-4 py-2 rounded-full focus:outline-none focus:border-brand transition-all duration-300 pl-9" />
+          <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-2.5"></i>
+        </div>
+        
+        <button id="cartBtn" class="relative bg-stone-50 hover:bg-stone-100 border border-stone-200 text-stone-700 hover:text-brand p-2.5 rounded-full transition-all flex items-center gap-2 focus:outline-none">
+          <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+          <span class="hidden sm:inline text-xs font-bold">購物車</span>
+          <span id="cartBadge" class="hidden absolute -top-1.5 -right-1.5 bg-brand text-white text-[10px] font-black h-5 w-5 rounded-full flex items-center justify-center border-2 border-white shadow-md animate-bounce">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 行動端下拉式選單 -->
+    <div id="mobileMenu" class="hidden sm:hidden bg-white border-t border-stone-100 px-4 py-4 space-y-3">
+      <div class="relative w-full mb-3">
+        <input type="text" id="mobileSearchInput" placeholder="搜尋茶包..." class="w-full bg-stone-50 border border-stone-200 text-sm px-4 py-2.5 rounded-xl focus:outline-none focus:border-brand pl-10" />
+        <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5"></i>
+      </div>
+      <a href="#latest-news" class="block text-stone-600 hover:text-brand py-2 font-medium border-b border-stone-50">最新消息</a>
+      <a href="#products-section" class="block text-stone-600 hover:text-brand py-2 font-medium border-b border-stone-50">所有商品</a>
+      <a href="#about-us" class="block text-stone-600 hover:text-brand py-2 font-medium">關於我們</a>
+    </div>
+  </nav>
+
+  <!-- 主視覺看板 -->
+  <section class="pt-28 pb-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" id="latest-news">
+    <div class="relative h-[55vh] min-h-[420px] w-full rounded-3xl overflow-hidden shadow-2xl group">
+      <!-- 頂級茶園高質感底圖 -->
+      <img src="https://images.unsplash.com/photo-1597484662880-99c15e85507d?auto=format&fit=crop&w=1600&q=80" alt="頂級高山烏龍" class="w-full h-full object-cover transition-transform duration-[10s] ease-out group-hover:scale-105" />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent"></div>
+      
+      <!-- 精緻左下角懸浮框 -->
+      <div class="absolute bottom-6 left-6 right-6 md:bottom-12 md:left-12 bg-white/95 backdrop-blur-md p-6 sm:p-8 rounded-2xl max-w-md shadow-2xl animate-fade-in-up border border-stone-100">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 mb-3 border border-emerald-200">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i> 年度主打款
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-brand mb-2 font-serif-tc">經典高山春摘烏龍</h2>
+        <p class="text-stone-600 text-xs sm:text-sm mb-6 leading-relaxed">產自海拔2,200公尺梨山茶區，經數十道繁複手續揉捻，茶湯金黃透亮，獨特蘭花清香，入口甘甜如泉。</p>
+        <div class="flex items-center gap-4">
+          <button onclick="handleAddToCart(1)" class="bg-brand hover-bg-brand text-white px-6 py-3 rounded-xl text-sm font-bold transition-all shadow-md flex items-center gap-2 group/btn">
+            <span>立即品茗</span>
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+          </button>
+          <button onclick="openQuickView(1)" class="border border-stone-300 text-stone-600 hover:text-brand hover:border-brand px-4 py-3 rounded-xl text-sm font-medium transition-all">
+            細節探索
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 篩選列與商品列表 -->
+  <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" id="products-section">
+    <!-- 篩選與分類標題 -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-stone-200 pb-6">
+      <div>
+        <h3 class="text-2xl font-black text-brand tracking-wide font-serif-tc flex items-center gap-2 mb-1">
+          <span class="w-1 bg-brand h-6 inline-block rounded"></span> 嚴選人氣茶包
+        </h3>
+        <p class="text-xs text-stone-500">探尋世界茶山原產，專注無添加、可降解玉米纖維立體三角茶包</p>
+      </div>
+      
+      <!-- 分類標籤頁 (Tabs) -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="filterProducts('all')" id="tab-all" class="category-tab px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap bg-brand text-white shadow-sm">
+          全部商品
+        </button>
+        <button onclick="filterProducts('oolong')" id="tab-oolong" class="category-tab px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap text-stone-600 hover:bg-stone-100">
+          高山烏龍
+        </button>
+        <button onclick="filterProducts('black')" id="tab-black" class="category-tab px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap text-stone-600 hover:bg-stone-100">
+          經典紅茶
+        </button>
+        <button onclick="filterProducts('herbal')" id="tab-herbal" class="category-tab px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap text-stone-600 hover:bg-stone-100">
+          草本花果
+        </button>
+      </div>
+    </div>
+
+    <!-- 商品網格 -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- 商品卡片將透過 JS 動態注入 -->
+    </div>
+    
+    <!-- 搜尋無結果提示 -->
+    <div id="noResults" class="hidden flex flex-col items-center justify-center py-20 text-stone-400 gap-4">
+      <i data-lucide="search-code" class="w-16 h-16 opacity-30"></i>
+      <p class="text-sm font-medium">找不到相符的茶包，試試其他關鍵字吧！</p>
+      <button onclick="clearSearch()" class="text-xs text-brand font-bold underline">重設搜尋條件</button>
+    </div>
+  </section>
+
+  <!-- 品牌精神 -->
+  <section class="bg-stone-100 py-16 px-4 sm:px-6 lg:px-8" id="about-us">
+    <div class="max-w-4xl mx-auto text-center">
+      <i data-lucide="flower" class="w-10 h-10 text-brand/60 mx-auto mb-4"></i>
+      <h3 class="text-2xl font-bold text-brand font-serif-tc mb-4">自然奉茶，傳承雅緻</h3>
+      <p class="text-stone-600 text-sm leading-relaxed max-w-2xl mx-auto mb-6">
+        我們始終秉持著「原葉裁切、立體釋放」的初衷，每一包茶都來自契作茶農手採的完整葉片。不含人工香料，選用歐盟認證PLA玉米纖維環保茶包袋，讓您在忙碌之餘，也能在3分鐘內享受一壺如現泡般甘醇的高級茶湯。
+      </p>
+      <div class="grid grid-cols-3 gap-6 max-w-md mx-auto pt-6 border-t border-stone-200">
+        <div>
+          <div class="text-brand font-black text-lg">100%</div>
+          <div class="text-stone-500 text-[10px]">原葉手採茶</div>
+        </div>
+        <div>
+          <div class="text-brand font-black text-lg">PLA</div>
+          <div class="text-stone-500 text-[10px]">可分解環保袋</div>
+        </div>
+        <div>
+          <div class="text-brand font-black text-lg">SGS</div>
+          <div class="text-stone-500 text-[10px]">無農藥檢驗合格</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="bg-stone-900 text-stone-400 border-t border-stone-800 py-12 text-center text-xs">
+    <div class="max-w-7xl mx-auto px-4 space-y-4">
+      <div class="flex justify-center items-center gap-2 font-serif-tc text-white text-lg font-bold">
+        <i data-lucide="leaf" class="text-emerald-500"></i> 美味餽雅店
+      </div>
+      <p>電話：(06) 200-1234 | 信箱：service@weiyatastytea.com</p>
+      <p class="text-stone-600">© 2026 美味餽雅店 Tasty Tea Shop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 購物車側邊欄 -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <div id="cartOverlay" class="absolute inset-0 bg-stone-950/50 backdrop-blur-sm transition-opacity duration-300"></div>
+    <div class="absolute inset-y-0 right-0 max-w-md w-full bg-cream shadow-2xl flex flex-col transform transition-transform duration-300 translate-x-full" id="drawerBody">
+      <!-- 抽屜標頭 -->
+      <div class="px-6 py-5 border-b border-stone-200 flex items-center justify-between bg-white">
+        <h2 class="text-lg font-bold text-brand flex items-center gap-2 font-serif-tc">
+          <i data-lucide="shopping-basket" class="text-brand w-5 h-5"></i>
+          <span>品茗購物袋</span>
+          <span id="drawerCount" class="text-xs bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full font-bold">0</span>
+        </h2>
+        <button id="closeCartBtn" class="p-2 text-stone-400 hover:text-stone-700 hover:bg-stone-100 rounded-full transition-colors focus:outline-none">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 滿額免運進度條 -->
+      <div class="bg-stone-50 px-6 py-3 border-b border-stone-200">
+        <div class="flex justify-between text-xs font-semibold text-stone-600 mb-1">
+          <span id="shippingAlert">再買 NT$1,500 即享免運費</span>
+          <span id="shippingProgressText">0%</span>
+        </div>
+        <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden">
+          <div id="shippingProgressBar" class="bg-emerald-600 h-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 商品列表滾動區 -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 flex flex-col gap-4"></div>
+      
+      <!-- 結帳資訊與操作區 -->
+      <div id="cartFooter" class="border-t border-stone-200 p-6 bg-white hidden shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
+        <div class="space-y-2 mb-6">
+          <div class="flex justify-between text-stone-500 text-sm">
+            <span>商品小計</span>
+            <span id="cartSubtotal">NT$ 0</span>
+          </div>
+          <div class="flex justify-between text-stone-500 text-sm">
+            <span>低溫宅配運費</span>
+            <span id="cartShippingFee">NT$ 120</span>
+          </div>
+          <div class="flex justify-between items-center border-t border-stone-100 pt-3">
+            <span class="text-stone-800 font-bold">總計金額</span>
+            <span id="cartTotalAmount" class="text-2xl font-black text-brand">NT$ 0</span>
+          </div>
+        </div>
+        
+        <button id="checkoutBtn" class="w-full bg-brand hover-bg-brand text-white py-4 rounded-xl font-bold text-base transition-colors flex justify-center items-center gap-2 shadow-lg">
+          <span>填寫寄送資料</span>
+          <i data-lucide="arrow-right-circle" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 填寫訂購與付款資訊 Modal (完美復刻 image_47c98e.png 樣式) -->
+  <div id="customerModal" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center px-4 hidden">
+    <!-- Modal 容器本體，保持極致圓角與簡約白底色 -->
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl transform scale-95 opacity-0 transition-all duration-300 border border-stone-100 overflow-hidden" id="customerModalBody">
+      <!-- 標頭 -->
+      <div class="px-8 py-6 border-b border-stone-100 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-stone-800 flex items-center gap-2 font-serif-tc">
+          <i data-lucide="clipboard-list" class="text-stone-800 w-5 h-5"></i>
+          <span>填寫訂購與付款資訊</span>
+        </h3>
+        <button id="closeCustomerBtn" class="text-stone-400 hover:text-stone-600 p-1.5 rounded-full hover:bg-stone-50 transition-colors focus:outline-none">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      
+      <!-- 表單 -->
+      <form id="orderForm" class="p-8 space-y-5">
+        <!-- 訂購人姓名 -->
+        <div class="space-y-1.5">
+          <label class="text-sm font-semibold text-stone-700 flex items-center gap-1">
+            <i data-lucide="user" class="w-4 h-4 text-stone-400"></i> 訂購人姓名 <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="custName" required placeholder="金大為"
+            class="w-full px-4 py-3 border border-stone-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-emerald-800/10 focus:border-brand transition-all text-sm bg-stone-50/50" />
+        </div>
+        
+        <!-- 行動電話 -->
+        <div class="space-y-1.5">
+          <label class="text-sm font-semibold text-stone-700 flex items-center gap-1">
+            <i data-lucide="phone" class="w-4 h-4 text-stone-400"></i> 行動電話 <span class="text-red-500">*</span>
+          </label>
+          <input type="tel" id="custPhone" required placeholder="0919045456" pattern="^09[0-9]{8}$"
+            class="w-full px-4 py-3 border border-stone-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-emerald-800/10 focus:border-brand transition-all text-sm bg-stone-50/50" />
+        </div>
+        
+        <!-- 配送地址 -->
+        <div class="space-y-1.5">
+          <label class="text-sm font-semibold text-stone-700 flex items-center gap-1">
+            <i data-lucide="map-pin" class="w-4 h-4 text-stone-400"></i> 配送地址 <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="custAddress" required placeholder="台南市成功路100號"
+            class="w-full px-4 py-3 border border-stone-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-emerald-800/10 focus:border-brand transition-all text-sm bg-stone-50/50" />
+        </div>
+        
+        <!-- 匯款帳號後 5 碼 (套用紅粉色邊框與強調視覺) -->
+        <div class="space-y-1.5">
+          <label class="text-sm font-semibold text-stone-700 flex items-center gap-1">
+            <i data-lucide="credit-card" class="w-4 h-4 text-stone-400"></i> 匯款帳號後 5 碼 <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="custAccount" required placeholder="32165" maxlength="5" pattern="[0-9]{5}"
+            class="w-full px-4 py-3 border border-red-200 focus:border-brand bg-stone-50/50 rounded-2xl focus:outline-none focus:ring-4 focus:ring-emerald-800/10 transition-all text-sm" />
+          <p class="text-stone-400 text-xs mt-1 leading-relaxed">付款方式為銀行轉帳，請填寫以利對帳核對。</p>
+        </div>
+        
+        <!-- 按鈕區 -->
+        <div class="pt-6 border-t border-stone-100 flex gap-4">
+          <button type="button" id="backToCartBtn"
+            class="w-1/3 border border-stone-200 text-stone-600 py-3.5 rounded-2xl font-semibold text-sm transition-all hover:bg-stone-50 focus:outline-none">
+            返回購物車
+          </button>
+          <button type="submit" id="submitOrderBtn"
+            class="w-2/3 bg-brand hover-bg-brand text-white py-3.5 rounded-2xl font-bold text-sm transition-all flex justify-center items-center gap-2 shadow-lg focus:outline-none">
+            <span id="submitBtnText">送出訂單</span>
+            <div id="submitSpinner" class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin hidden"></div>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 商品快速預覽 Modal -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center px-4 hidden">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl transform scale-95 opacity-0 transition-all duration-300 overflow-hidden" id="quickViewBody">
+      <div class="flex flex-col md:flex-row h-full">
+        <!-- 圖片區 -->
+        <div class="md:w-1/2 relative bg-stone-100">
+          <img id="qvImage" src="" alt="產品圖" class="w-full h-64 md:h-full object-cover" />
+          <span id="qvTag" class="absolute top-4 left-4 bg-brand text-white text-xs px-2.5 py-1 rounded-full font-bold">熱銷</span>
+        </div>
+        <!-- 資訊與加購物車區 -->
+        <div class="md:w-1/2 p-6 md:p-8 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex justify-between items-start">
+              <h4 id="qvName" class="text-xl font-bold text-brand font-serif-tc">茶包品名</h4>
+              <button onclick="closeQuickView()" class="text-stone-400 hover:text-stone-600 focus:outline-none p-1 rounded-full hover:bg-stone-100 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+              </button>
+            </div>
+            <p id="qvPrice" class="text-xl font-black text-brand">NT$ 0</p>
+            <p id="qvDesc" class="text-stone-600 text-sm leading-relaxed">介紹說明...</p>
+            
+            <!-- 茶道沖泡建議 -->
+            <div class="bg-stone-50 p-4 rounded-2xl border border-stone-100 space-y-2">
+              <h5 class="text-xs font-bold text-stone-700 flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-stone-500"></i> 黃金沖泡建議
+              </h5>
+              <div class="grid grid-cols-2 gap-2 text-[11px] text-stone-500">
+                <div>🌡 溫水度：85°C ~ 95°C</div>
+                <div>⏳ 浸泡時間：3 ~ 5 分鐘</div>
+                <div>💧 建議水量：300ml - 400ml</div>
+                <div>🔄 沖泡次數：可回沖 2-3 次</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="pt-6 border-t border-stone-100 mt-6">
+            <button id="qvAddToCartBtn" class="w-full bg-brand hover-bg-brand text-white py-3.5 rounded-xl font-bold text-sm transition-all flex justify-center items-center gap-2 shadow-lg">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i> 加入購物袋
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 輕提示 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-stone-900/95 backdrop-blur-md text-white px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-3 hidden border border-stone-800">
+    <i data-lucide="check-circle-2" class="text-emerald-400 w-5 h-5 animate-pulse"></i>
+    <span id="toastText" class="text-sm font-medium">已成功加入購物袋</span>
+  </div>
+
+  <!-- PWA 安裝提示條 -->
+  <div id="pwaInstallBanner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 bg-white border border-stone-200 rounded-2xl shadow-2xl p-4 flex items-center gap-3 animate-fade-in-up">
+    <div class="bg-brand text-white rounded-xl p-2.5 flex-shrink-0">
+      <i data-lucide="download" class="w-5 h-5"></i>
+    </div>
+    <div class="flex-1 min-w-0">
+      <p class="text-sm font-bold text-stone-800">安裝美味餽雅店 App</p>
+      <p class="text-xs text-stone-500">加到主畫面，離線也能瀏覽商品</p>
+    </div>
+    <button id="pwaInstallBtn" class="bg-brand hover-bg-brand text-white text-xs font-bold px-3 py-2 rounded-xl transition-colors flex-shrink-0">安裝</button>
+    <button id="pwaInstallDismissBtn" class="text-stone-400 hover:text-stone-600 p-1 flex-shrink-0">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- PWA 離線狀態提示 -->
+  <div id="pwaOfflineBanner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-stone-900/95 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg flex items-center gap-2">
+    <i data-lucide="wifi-off" class="w-3.5 h-3.5 text-amber-400"></i>
+    <span>目前離線中，部分內容可能無法即時更新</span>
+  </div>
+
+  <!-- 結帳成功彈窗 -->
+  <div id="successModal" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center px-4 hidden">
+    <div class="bg-white p-8 rounded-3xl max-w-sm w-full text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="modalBody">
+      <div class="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-emerald-100">
+        <i data-lucide="check-circle-2" class="text-emerald-600 w-10 h-10"></i>
+      </div>
+      <h3 class="text-xl font-bold text-stone-800 mb-2 font-serif-tc">品茗訂單已完成！</h3>
+      <p class="text-stone-500 text-xs mb-8 leading-relaxed">
+        感謝您的訂購！我們已安全地將您的付款與訂單資訊存入資料庫，對帳完成後將立即安排出貨，期待茶香送達您的指尖。
+      </p>
+      <button id="modalCloseBtn" class="w-full bg-brand hover-bg-brand text-white py-3.5 rounded-2xl font-semibold transition-all shadow-md focus:outline-none text-sm">
+        繼續品茗
+      </button>
+    </div>
+  </div>
+
+  <!-- 錯誤提示 Modal -->
+  <div id="errorModal" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center px-4 hidden">
+    <div class="bg-white p-8 rounded-3xl max-w-sm w-full text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="errorModalBody">
+      <div class="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-red-100">
+        <i data-lucide="alert-triangle" class="text-red-500 w-10 h-10"></i>
+      </div>
+      <h3 class="text-xl font-bold text-stone-800 mb-2 font-serif-tc">資料送出失敗</h3>
+      <p id="errorMessage" class="text-stone-500 mb-8 leading-relaxed text-xs">請檢查網路連線或稍後再試。</p>
+      <button id="errorCloseBtn" class="w-full border border-stone-200 text-stone-600 py-3.5 rounded-2xl font-medium transition-all hover:bg-stone-50 focus:outline-none text-sm">
+        關閉視窗
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       Supabase 整合與主要邏輯
+       ===================================================== -->
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    // ─────────────────────────────────────────────────────
+    //  🔧 Supabase 設定區 (已填入您的鑰匙)
+    // ─────────────────────────────────────────────────────
+    const SUPABASE_URL  = 'https://xpcpjzdronedpltongjy.supabase.co';
+    const SUPABASE_KEY  = 'sb_publishable_RpjmiBKgieSOkPOeQRluwQ_MpDno40m';
+    const ORDERS_TABLE  = 'orders'; 
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // ─────────────────────────────────────────────────────
+    //  嚴選六大精緻茶包資料庫 (包含分類與特製詳細介紹)
+    // ─────────────────────────────────────────────────────
+    const PRODUCTS = [
+      { 
+        id: 1, 
+        name: "經典高山春摘烏龍", 
+        description: "高海拔原葉揉捻，湯色透亮蘭香持久", 
+        price: 850, 
+        category: "oolong",
+        tag: "人氣首選",
+        longDesc: "嚴選梨山與阿里山2,000公尺以上茶區春摘鮮嫩葉。採用輕發酵手法，保留大自然高山微風與杉林芬多精香氣，茶湯清甜回甘，是一天美好的開端。",
+        image: "https://images.unsplash.com/photo-1597484662880-99c15e85507d?auto=format&fit=crop&w=800&q=80" 
+      },
+      { 
+        id: 2, 
+        name: "經典阿薩姆莊園紅茶", 
+        description: "香氣濃厚帶有麥芽與焦糖芳香", 
+        price: 650, 
+        category: "black",
+        tag: "經典韻味",
+        longDesc: "選用優質阿薩姆紅茶莊園原葉，經完整重發酵與輕烘焙，散發獨特的天然麥芽甜香，極度推薦作為早茶直接飲用或加入溫鮮奶製作鍋煮奶茶。",
+        image: "https://images.unsplash.com/photo-1576092768241-de33f85817a0?auto=format&fit=crop&w=800&q=80" 
+      },
+      { 
+        id: 3, 
+        name: "晨霧手採茉莉綠茶", 
+        description: "經典花香繞樑，入口鮮爽清亮", 
+        price: 720, 
+        category: "herbal",
+        tag: "馥郁芬芳",
+        longDesc: "新鮮茉莉花與翠綠原葉茶，經七次窨製薰花程序，讓茶葉飽吸茉莉芳香，不含任何人工合成香精，沖泡時花香如春雨般自然漫開。",
+        image: "https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=800&q=80" 
+      },
+      { 
+        id: 4, 
+        name: "皇家御用伯爵紅茶", 
+        description: "經典義大利佛手柑香，優雅貴氣", 
+        price: 780, 
+        category: "black",
+        tag: "紳士首選",
+        longDesc: "以上等錫蘭紅茶為基底，完美調配頂級義大利皮埃蒙特產佛手柑精油。茶香清爽，伴隨著細緻柑橘果皮芳芬，是奢華午茶時光的絕配。",
+        image: "https://images.unsplash.com/photo-1563911899120-137785055018?auto=format&fit=crop&w=800&q=80" 
+      },
+      { 
+        id: 5, 
+        name: "靜岡黃金玄米焙茶", 
+        description: "香濃炒米焙火香，低咖啡因溫潤舒壓", 
+        price: 680, 
+        category: "oolong",
+        tag: "溫和無負擔",
+        longDesc: "採用靜岡秋收黃金糙米，混合輕焙煎番茶。炒米的焦香與茶葉的熟火香層層重疊，口感厚實溫暖，且咖啡因含量極低，夜晚品用也安穩舒心。",
+        image: "https://images.unsplash.com/photo-1515599026318-628bab838128?auto=format&fit=crop&w=800&q=80" 
+      },
+      { 
+        id: 6, 
+        name: "浪漫玫瑰蜜桃果茶", 
+        description: "大馬士革玫瑰與完熟水蜜桃的華麗邂逅", 
+        price: 820, 
+        category: "herbal",
+        tag: "美顏限定",
+        longDesc: "滿滿的可食用級大馬士革玫瑰花瓣、切片水蜜桃果乾與有機芙蓉花瓣的黃金調配。無添加茶鹼，純天然果酸與甜香，冷泡亦展現絕佳風味。",
+        image: "https://images.unsplash.com/photo-1597318386348-18cfc7a70823?auto=format&fit=crop&w=800&q=80" 
+      }
+    ];
+
+    // 全域變數
+    let cart = [];
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    // DOM 節點
+    const productGrid        = document.getElementById('productGrid');
+    const noResults          = document.getElementById('noResults');
+    const cartBtn            = document.getElementById('cartBtn');
+    const cartBadge          = document.getElementById('cartBadge');
+    const cartDrawer         = document.getElementById('cartDrawer');
+    const cartOverlay        = document.getElementById('cartOverlay');
+    const drawerBody         = document.getElementById('drawerBody');
+    const closeCartBtn       = document.getElementById('closeCartBtn');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartFooter         = document.getElementById('cartFooter');
+    const cartSubtotal       = document.getElementById('cartSubtotal');
+    const cartShippingFee    = document.getElementById('cartShippingFee');
+    const cartTotalAmount    = document.getElementById('cartTotalAmount');
+    const drawerCount        = document.getElementById('drawerCount');
+    const shippingAlert      = document.getElementById('shippingAlert');
+    const shippingProgressText = document.getElementById('shippingProgressText');
+    const shippingProgressBar = document.getElementById('shippingProgressBar');
+    
+    // 搜尋與分類
+    const desktopSearchInput = document.getElementById('desktopSearchInput');
+    const mobileSearchInput  = document.getElementById('mobileSearchInput');
+    const mobileMenuBtn      = document.getElementById('mobileMenuBtn');
+    const mobileMenu         = document.getElementById('mobileMenu');
+
+    // 訂購表單相關
+    const checkoutBtn        = document.getElementById('checkoutBtn');
+    const customerModal      = document.getElementById('customerModal');
+    const customerModalBody  = document.getElementById('customerModalBody');
+    const closeCustomerBtn   = document.getElementById('closeCustomerBtn');
+    const backToCartBtn      = document.getElementById('backToCartBtn');
+    const orderForm          = document.getElementById('orderForm');
+    const submitOrderBtn     = document.getElementById('submitOrderBtn');
+    const submitBtnText      = document.getElementById('submitBtnText');
+    const submitSpinner      = document.getElementById('submitSpinner');
+    const successModal       = document.getElementById('successModal');
+    const modalBody          = document.getElementById('modalBody');
+    const modalCloseBtn      = document.getElementById('modalCloseBtn');
+    const errorModal         = document.getElementById('errorModal');
+    const errorModalBody     = document.getElementById('errorModalBody');
+    const errorMessage       = document.getElementById('errorMessage');
+    const errorCloseBtn      = document.getElementById('errorCloseBtn');
+
+    // 快速預覽視窗相關
+    const quickViewModal     = document.getElementById('quickViewModal');
+    const quickViewBody      = document.getElementById('quickViewBody');
+    const qvImage            = document.getElementById('qvImage');
+    const qvTag              = document.getElementById('qvTag');
+    const qvName             = document.getElementById('qvName');
+    const qvPrice            = document.getElementById('qvPrice');
+    const qvDesc             = document.getElementById('qvDesc');
+    const qvAddToCartBtn     = document.getElementById('qvAddToCartBtn');
+
+    // ─────────────────────────────────────────────────────
+    //  動態商品列表渲染 (含即時搜尋與分類過濾)
+    // ─────────────────────────────────────────────────────
+    function renderProducts() {
+      // 依分類過濾
+      let filtered = PRODUCTS;
+      if (currentCategory !== 'all') {
+        filtered = filtered.filter(p => p.category === currentCategory);
+      }
+      
+      // 依關鍵字搜尋
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase();
+        filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+      }
+
+      // 控制無結果提示
+      if (filtered.length === 0) {
+        productGrid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      } else {
+        noResults.classList.add('hidden');
+      }
+
+      // 產生商品 HTML
+      productGrid.innerHTML = filtered.map(p => `
+        <div class="group bg-white rounded-3xl p-5 border border-stone-100 hover:border-brand/20 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between h-full">
+          <div>
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-stone-50 mb-4 cursor-pointer" onclick="openQuickView(${p.id})">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <!-- 精緻標籤 -->
+              <span class="absolute top-3 left-3 bg-brand/90 backdrop-blur-sm text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md">${p.tag}</span>
+            </div>
+            
+            <div class="flex flex-col mb-4">
+              <h4 class="text-base font-bold text-stone-800 hover:text-brand cursor-pointer font-serif-tc" onclick="openQuickView(${p.id})">${p.name}</h4>
+              <p class="text-stone-500 text-xs mt-1 leading-relaxed">${p.description}</p>
+            </div>
+          </div>
+          
+          <div class="flex items-center justify-between pt-4 border-t border-stone-50 mt-auto">
+            <span class="text-brand font-black text-lg">NT$ ${p.price.toLocaleString()}</span>
+            <button onclick="handleAddToCart(${p.id})" class="bg-brand hover-bg-brand text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>加入</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      
+      lucide.createIcons();
+    }
+
+    // 分類篩選 Tab 切換
+    window.filterProducts = function(category) {
+      currentCategory = category;
+      document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.classList.remove('bg-brand', 'text-white', 'shadow-sm');
+        tab.classList.add('text-stone-600', 'hover:bg-stone-100');
+      });
+
+      const activeTab = document.getElementById(`tab-${category}`);
+      if (activeTab) {
+        activeTab.classList.remove('text-stone-600', 'hover:bg-stone-100');
+        activeTab.classList.add('bg-brand', 'text-white', 'shadow-sm');
+      }
+      renderProducts();
+    };
+
+    // 搜尋清除
+    window.clearSearch = function() {
+      searchQuery = '';
+      desktopSearchInput.value = '';
+      mobileSearchInput.value = '';
+      renderProducts();
+    };
+
+    // ─────────────────────────────────────────────────────
+    //  購物車進階邏輯
+    // ─────────────────────────────────────────────────────
+    window.handleAddToCart = function(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      
+      updateCartUI();
+      showToast(`已成功將 ${product.name} 加入購物袋`);
+    };
+
+    function updateCartUI() {
+      const totalCount  = cart.reduce((acc, item) => acc + item.quantity, 0);
+      const subtotal    = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+      
+      // 滿額免運判斷（滿1500免運費）
+      const freeShippingLimit = 1500;
+      let shippingFee = subtotal > 0 ? 120 : 0;
+      if (subtotal >= freeShippingLimit) {
+        shippingFee = 0;
+      }
+      const totalAmount = subtotal + shippingFee;
+
+      // 徽章數量
+      cartBadge.textContent = totalCount;
+      if (totalCount > 0) {
+        cartBadge.classList.remove('hidden');
+      } else {
+        cartBadge.classList.add('hidden');
+      }
+      drawerCount.textContent = totalCount;
+
+      // 免運進度條動態更新
+      if (subtotal >= freeShippingLimit) {
+        shippingAlert.innerHTML = `<span class="text-emerald-700 flex items-center gap-1"><i data-lucide="check" class="w-3.5 h-3.5"></i>已達免運門檻！</span>`;
+        shippingProgressText.textContent = '100%';
+        shippingProgressBar.style.width = '100%';
+        shippingProgressBar.className = 'bg-emerald-600 h-full transition-all duration-500';
+      } else {
+        const remaining = freeShippingLimit - subtotal;
+        const percentage = Math.min(Math.round((subtotal / freeShippingLimit) * 100), 100);
+        shippingAlert.innerHTML = `再買 <span class="text-brand font-black">NT$ ${remaining}</span> 即享免運`;
+        shippingProgressText.textContent = `${percentage}%`;
+        shippingProgressBar.style.width = `${percentage}%`;
+        shippingProgressBar.className = 'bg-emerald-500 h-full transition-all duration-500';
+      }
+
+      // 渲染購物車內品項
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="flex flex-col items-center justify-center h-full text-stone-400 gap-4 py-12">
+            <div class="w-16 h-16 rounded-full bg-stone-100 flex items-center justify-center">
+              <i data-lucide="shopping-basket" class="w-8 h-8 opacity-40 text-stone-500"></i>
+            </div>
+            <p class="text-sm">您的品茗購物袋還是空的</p>
+            <button onclick="toggleDrawer(false)" class="bg-brand text-white px-6 py-2 rounded-xl text-xs font-bold shadow-md">去挑選茶葉</button>
+          </div>`;
+        cartFooter.classList.add('hidden');
+      } else {
+        cartItemsContainer.innerHTML = cart.map(item => `
+          <div class="flex gap-4 items-center bg-white border border-stone-100 p-4 rounded-2xl shadow-sm hover:shadow-md transition-all">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-xl" />
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs font-bold text-stone-800 truncate">${item.name}</h4>
+              <p class="text-brand font-bold text-xs mt-1">NT$ ${item.price.toLocaleString()}</p>
+              
+              <!-- 數量控制鈕 -->
+              <div class="flex items-center gap-3 bg-stone-50 rounded-xl w-fit border border-stone-200 p-1 mt-3">
+                <button onclick="changeQuantity(${item.id}, -1)" class="w-6 h-6 flex items-center justify-center text-stone-500 hover:bg-stone-200 rounded-lg transition-colors focus:outline-none">
+                  <i data-lucide="minus" class="w-3 h-3"></i>
+                </button>
+                <span class="text-xs font-bold w-6 text-center">${item.quantity}</span>
+                <button onclick="changeQuantity(${item.id}, 1)" class="w-6 h-6 flex items-center justify-center text-stone-500 hover:bg-stone-200 rounded-lg transition-colors focus:outline-none">
+                  <i data-lucide="plus" class="w-3 h-3"></i>
+                </button>
+              </div>
+            </div>
+            <button onclick="removeItemFromCart(${item.id})" class="p-2 text-stone-300 hover:text-red-500 transition-colors self-start focus:outline-none">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>`).join('');
+
+        cartSubtotal.textContent = `NT$ ${subtotal.toLocaleString()}`;
+        cartShippingFee.textContent = shippingFee === 0 ? '免運費' : `NT$ ${shippingFee}`;
+        cartTotalAmount.textContent = `NT$ ${totalAmount.toLocaleString()}`;
+        cartFooter.classList.remove('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    window.changeQuantity = function(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        const newQty = item.quantity + delta;
+        if (newQty > 0) {
+          item.quantity = newQty;
+        }
+      }
+      updateCartUI();
+    };
+
+    window.removeItemFromCart = function(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    };
+
+    // ─────────────────────────────────────────────────────
+    //  訂單送出 (寫入 Supabase)
+    // ─────────────────────────────────────────────────────
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+
+      const name    = document.getElementById('custName').value.trim();
+      const phone   = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const account = document.getElementById('custAccount').value.trim();
+
+      if (!name || !phone || !address || !account) {
+        showErrorModal('請確認所有必填欄位皆已完整填寫。');
+        return;
+      }
+
+      // 載入特效
+      submitBtnText.classList.add('hidden');
+      submitSpinner.classList.remove('hidden');
+      submitOrderBtn.disabled = true;
+
+      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+      const shippingFee = subtotal >= 1500 ? 0 : 120;
+      const totalAmount = subtotal + shippingFee;
+
+      // 包裝資料結構
+      const orderRecord = {
+        customer_name:    name,
+        customer_phone:   phone,
+        customer_address: address,
+        remittance_last5: account,
+        items: cart.map(i => ({
+          product_id: i.id,
+          name:       i.name,
+          price:      i.price,
+          quantity:   i.quantity,
+          subtotal:   i.price * i.quantity
+        })),
+        total_amount: totalAmount,
+        status:       'pending',
+        created_at:   new Date().toISOString()
+      };
+
+      try {
+        // 安全發送至 Supabase
+        const { data, error } = await supabase
+          .from(ORDERS_TABLE)
+          .insert([orderRecord])
+          .select();
+
+        if (error) throw error;
+
+        // 清除狀態
+        cart = [];
+        orderForm.reset();
+        updateCartUI();
+
+        // 成功畫面切換
+        toggleCustomerModal(false);
+        setTimeout(showSuccessModal, 350);
+
+      } catch (err) {
+        console.error('Supabase 寫入發生錯誤：', err);
+        showErrorModal(`資料庫寫入失敗：${err.message}`);
+      } finally {
+        // 重設按鈕
+        submitBtnText.classList.remove('hidden');
+        submitSpinner.classList.add('hidden');
+        submitOrderBtn.disabled = false;
+      }
+    }
+
+    // ─────────────────────────────────────────────────────
+    //  精緻快速預覽功能 (Quick View)
+    // ─────────────────────────────────────────────────────
+    window.openQuickView = function(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      qvImage.src = product.image;
+      qvName.textContent = product.name;
+      qvPrice.textContent = `NT$ ${product.price.toLocaleString()}`;
+      qvDesc.textContent = product.longDesc || product.description;
+      qvTag.textContent = product.tag;
+      
+      // 綁定加入購物車事件
+      qvAddToCartBtn.onclick = function() {
+        handleAddToCart(product.id);
+        closeQuickView();
+      };
+
+      quickViewModal.classList.remove('hidden');
+      setTimeout(() => {
+        quickViewBody.classList.remove('scale-95', 'opacity-0');
+        quickViewBody.classList.add('scale-100', 'opacity-100');
+      }, 50);
+    };
+
+    window.closeQuickView = function() {
+      quickViewBody.classList.remove('scale-100', 'opacity-100');
+      quickViewBody.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        quickViewModal.classList.add('hidden');
+      }, 300);
+    };
+
+    // ─────────────────────────────────────────────────────
+    //  開關動畫與事件監聽
+    // ─────────────────────────────────────────────────────
+    function toggleDrawer(open) {
+      if (open) {
+        cartDrawer.classList.remove('hidden');
+        setTimeout(() => drawerBody.classList.remove('translate-x-full'), 50);
+      } else {
+        drawerBody.classList.add('translate-x-full');
+        setTimeout(() => cartDrawer.classList.add('hidden'), 300);
+      }
+    }
+
+    function toggleCustomerModal(open) {
+      if (open) {
+        customerModal.classList.remove('hidden');
+        setTimeout(() => {
+          customerModalBody.classList.remove('scale-95', 'opacity-0');
+          customerModalBody.classList.add('scale-100', 'opacity-100');
+        }, 50);
+      } else {
+        customerModalBody.classList.remove('scale-100', 'opacity-100');
+        customerModalBody.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => customerModal.classList.add('hidden'), 300);
+      }
+    }
+
+    function showSuccessModal() {
+      successModal.classList.remove('hidden');
+      setTimeout(() => {
+        modalBody.classList.remove('scale-95', 'opacity-0');
+        modalBody.classList.add('scale-100', 'opacity-100');
+      }, 50);
+    }
+
+    function hideSuccessModal() {
+      modalBody.classList.remove('scale-100', 'opacity-100');
+      modalBody.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => successModal.classList.add('hidden'), 300);
+    }
+
+    function showErrorModal(msg) {
+      errorMessage.textContent = msg || '發生未知錯誤，請確認網路連線。';
+      errorModal.classList.remove('hidden');
+      setTimeout(() => {
+        errorModalBody.classList.remove('scale-95', 'opacity-0');
+        errorModalBody.classList.add('scale-100', 'opacity-100');
+      }, 50);
+    }
+
+    function hideErrorModal() {
+      errorModalBody.classList.remove('scale-100', 'opacity-100');
+      errorModalBody.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => errorModal.classList.add('hidden'), 300);
+    }
+
+    // Toast 輕提示
+    let toastTimeout;
+    function showToast(message) {
+      const toastText = document.getElementById('toastText');
+      const toast = document.getElementById('toast');
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('animate-fade-in-up');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('animate-fade-in-up');
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    // 即時搜尋控制
+    function handleSearch(e) {
+      searchQuery = e.target.value;
+      renderProducts();
+    }
+
+    // ─────────────────────────────────────────────────────
+    //  綁定監聽器
+    // ─────────────────────────────────────────────────────
+    cartBtn.addEventListener('click',          () => toggleDrawer(true));
+    closeCartBtn.addEventListener('click',     () => toggleDrawer(false));
+    cartOverlay.addEventListener('click',      () => toggleDrawer(false));
+    checkoutBtn.addEventListener('click',      () => { toggleDrawer(false); toggleCustomerModal(true); });
+    closeCustomerBtn.addEventListener('click', () => toggleCustomerModal(false));
+    backToCartBtn.addEventListener('click',    () => { toggleCustomerModal(false); toggleDrawer(true); });
+    orderForm.addEventListener('submit',       handleOrderSubmit);
+    modalCloseBtn.addEventListener('click',    hideSuccessModal);
+    errorCloseBtn.addEventListener('click',    hideErrorModal);
+    
+    // 搜尋監聽
+    desktopSearchInput.addEventListener('input', handleSearch);
+    mobileSearchInput.addEventListener('input',  handleSearch);
+
+    // 行動端漢堡選單開關
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 鍵盤 ESC 關閉 Modal 機制
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQuickView();
+        toggleCustomerModal(false);
+        toggleDrawer(false);
+        hideSuccessModal();
+        hideErrorModal();
+      }
+    });
+
+    // 全域方法導出給 HTML 使用
+    window.toggleDrawer = toggleDrawer;
+
+    // ─────────────────────────────────────────────────────
+    //  網頁初次載入
+    // ─────────────────────────────────────────────────────
+    window.onload = () => {
+      renderProducts();
+      updateCartUI();
+    };
+
+    // ─────────────────────────────────────────────────────
+    //  PWA：Service Worker 註冊
+    // ─────────────────────────────────────────────────────
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('[PWA] Service Worker 註冊成功：', reg.scope))
+          .catch(err => console.error('[PWA] Service Worker 註冊失敗：', err));
+      });
+    }
+
+    // ─────────────────────────────────────────────────────
+    //  PWA：安裝提示（beforeinstallprompt）
+    // ─────────────────────────────────────────────────────
+    let deferredInstallPrompt = null;
+    const pwaInstallBanner      = document.getElementById('pwaInstallBanner');
+    const pwaInstallBtn         = document.getElementById('pwaInstallBtn');
+    const pwaInstallDismissBtn  = document.getElementById('pwaInstallDismissBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!localStorage_safe_get('pwaInstallDismissed')) {
+        pwaInstallBanner.classList.remove('hidden');
+      }
+    });
+
+    pwaInstallBtn?.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      pwaInstallBanner.classList.add('hidden');
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+    });
+
+    pwaInstallDismissBtn?.addEventListener('click', () => {
+      pwaInstallBanner.classList.add('hidden');
+      localStorage_safe_set('pwaInstallDismissed', '1');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      pwaInstallBanner.classList.add('hidden');
+      showToast('已成功安裝 App，感謝您的支持！');
+    });
+
+    // 安全存取 localStorage（避免無痕模式等環境拋出例外）
+    function localStorage_safe_get(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function localStorage_safe_set(key, value) {
+      try { localStorage.setItem(key, value); } catch (e) {}
+    }
+
+    // ─────────────────────────────────────────────────────
+    //  PWA：離線 / 連線狀態偵測
+    // ─────────────────────────────────────────────────────
+    const pwaOfflineBanner = document.getElementById('pwaOfflineBanner');
+    function updateOnlineStatus() {
+      if (navigator.onLine) {
+        pwaOfflineBanner.classList.add('hidden');
+      } else {
+        pwaOfflineBanner.classList.remove('hidden');
+      }
+    }
+    window.addEventListener('online',  updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
+  </script>
+</body>
+</html>
